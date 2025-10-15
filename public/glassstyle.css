@@ -1,0 +1,99 @@
+﻿/* === General Body === */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    color: #333;
+}
+
+/* === Container === */
+.container {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px;
+   
+}
+
+/* === Voting Section === */
+.vote-section {
+    width: 65%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+/* === Headings === */
+h1, h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 15px;
+    
+}
+
+/* === Candidate Cards === */
+.candidate {
+    display: inline-block;
+    width: 190px;  	/*card size */
+    margin: 10px;
+    text-align: center;
+    background: rgba(255,255,255,0.4);
+    border-radius: 15px;
+    padding: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    color: blue;
+}
+.candidate:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.candidate img {
+    width: 150px;
+    border-radius: 10px;
+    height: 100px;
+}
+
+/* === Button === */
+button#submitVote {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 25px;
+    background: #ffffffaa;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+    color: blue;
+}
+button#submitVote:hover {
+    background: #fff;
+    transform: scale(1.05);
+}
+
+/* === Live Result Section === */
+.result-section {
+    width: 32%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    height: fit-content;
+}
+.result-card {
+    text-align: center;
+    margin-bottom: 15px;
+}
+.result-card img {
+    width: 150px;
+    border-radius: 10px;
+    height:100px;
+}
+
+/* === Message === */
+.message {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+}

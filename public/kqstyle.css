@@ -1,0 +1,242 @@
+﻿body {
+  font-family: "Poppins", sans-serif;
+  background: #f7f7fb;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  max-width: 1300px;
+  margin-top: 30px;
+  gap: 20px;
+}
+
+/* -------------------------------
+   LEFT: Voting Section
+--------------------------------*/
+.vote-section {
+  width: 65%;
+  background: #fff;
+  padding: 25px 30px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  border-radius: 12px;
+}
+
+.vote-section h1 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 25px;
+}
+
+.voter-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.voter-info input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.voter-info input:focus {
+  border: 1px solid #007bff;
+}
+
+.category {
+  margin-top: 25px;
+}
+
+.category h2 {
+  color: #333;
+  border-bottom: 2px solid #007bff;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.candidates {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /*  4 cards per row */
+  gap: 15px;
+  justify-items: center;
+}
+
+.candidate {
+  background: #fafafa;
+  border-radius: 12px;
+  text-align: center;
+  padding: 10px;
+  width: 100%;
+  max-width: 180px; /* ✅ card width limit */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.candidate img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.candidate:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.candidate img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.candidate p {
+  font-weight: 600;
+  margin-top: 8px;
+  color: #333;
+}
+
+button {
+  margin-top: 25px;
+  width: 50%;
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.message {
+  text-align: center;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+/* -------------------------------
+   RIGHT: Live Results Section
+--------------------------------*/
+.results-section {
+  width: 35%;
+  background: #fff;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  height: fit-content;
+}
+
+.results-section h2 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 25px;
+}
+
+.result-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+}
+
+.candidate-card {
+
+  text-align: center;
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  width:50%;
+  height:50%;
+  margin: 0 auto 20px auto;
+}
+
+.candidate-card:hover {
+  transform: scale(1.03);
+}
+
+.candidate-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.candidate-card h3 {
+  margin: 8px 0;
+  color: #333;
+  font-size: 18px;
+}
+
+.candidate-card p {
+  margin-top: 5px;
+  color: #555;
+}
+
+/* Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #e6e6e6;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, #007bff, #00c6ff);
+  width: 0;
+  transition: width 0.5s ease-in-out;
+}
+
+/* Winner highlight */
+.winner {
+  border: 2px solid gold;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  position: relative;
+}
+
+.winner::after {
+  content: "👑 Winner";
+  position: absolute;
+  top: -12px;
+  right: 10px;
+  background: gold;
+  color: white;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .vote-section, .results-section {
+    width: 90%;
+  }
+  .candidate {
+    width: 45%;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .candidates {
+    grid-template-columns: repeat(2, 1fr); /* smaller screen -> 2 cards per row */
+  }
+}

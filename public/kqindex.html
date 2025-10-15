@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>King and Queen Voting System</title>
+<link rel="stylesheet" href="kqstyle.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- Left Voting Section -->
+  <div class="vote-section">
+    <h1>2025 - 2026 <br>King and Queen Voting System 👑</h1>
+    <div class="voter-info">
+      <label>Enter Name:</label>
+      <input type="text" id="voterName" placeholder="Enter your name">
+      <label>Enter RollNo:</label>
+      <input type="text" id="seatNo" placeholder="Enter your Roll number">
+    </div>
+
+    <div class="category">
+      <h2>King Candidates</h2>
+      <div class="candidates" id="kingCandidates"></div>
+    </div>
+
+    <div class="category">
+      <h2>Queen Candidates</h2>
+      <div class="candidates" id="queenCandidates"></div>
+    </div>
+
+    <button id="submitVote">Submit Vote</button>
+    <p id="message" class="message"></p>
+  </div>
+
+  <!-- Right Live Result Section -->
+  <section id="results" class="results-section">
+    <h2>🏆 Live Results</h2>
+    <div id="resultContainer" class="result-container"></div>
+  </section>
+
+</div> <!-- container -->
+
+<!-- ✅ Script: Progress bar + server handling -->
+<script>
+async function loadCandidates(){
+  const res = await fetch("/api/candidates");
+  const data = await res.json();
+  const kingDiv = document.getElementById("kingCandidates");
+  const queenDiv = document.getElementById("queenCandidates");
+  kingDiv.innerHTML = ""; 
+  queenDiv.innerHTML = "";
+  data.forEach(c=>{
+    const html = `<div class="candidate">
+      <img src="images/${c.photo}" alt="${c.name}">
+      <p>${c.name}</p>
+      <input type="radio" name="${c.type}" value="${c.id}">
+    </div>`;
+    if(c.type==="King") kingDiv.innerHTML += html;
+    else queenDiv.innerHTML += html;
+  });
+}
+
+// ✅ Live Results with Progress Bars
+async function loadResults() {
+  const res = await fetch('/api/results');
+  const data = await res.json();
+
+  const kings = data.filter(c => c.type === 'King');
+  const queens = data.filter(c => c.type === 'Queen');
+
+  const topKing = kings.reduce((a,b)=> (a.king_votes > b.king_votes ? a : b), kings[0] || {king_votes:0});
+  const topQueen = queens.reduce((a,b)=> (a.queen_votes > b.queen_votes ? a : b), queens[0] || {queen_votes:0});
+
+  const container = document.getElementById('resultContainer');
+  container.innerHTML = '';
+
+  data.forEach(c=>{
+    const totalVotes = (c.type === 'King') ? c.king_votes : c.queen_votes;
+    const maxVotes = (c.type === 'King') ? topKing.king_votes : topQueen.queen_votes;
+    const percent = maxVotes ? Math.round((totalVotes / maxVotes) * 100) : 0;
+    const isWinner = (c.id === topKing.id || c.id === topQueen.id);
+
+    const card = document.createElement('div');
+    card.className = 'candidate-card ' + (isWinner ? 'winner' : '');
+    card.innerHTML = `
+      <img src="images/${c.photo}" alt="${c.name}">
+      <h3>${c.name} ${isWinner ? '👑' : ''}</h3>
+      <div class="progress-bar">
+        <div class="fill" style="width:${percent}%"></div>
+      </div>
+      <p>${totalVotes} votes (${percent}%)</p>
+    `;
+    container.appendChild(card);
+  });
+}
+
+document.getElementById("submitVote").addEventListener("click", async () => {
+  const name = document.getElementById("voterName").value.trim();
+  const seat = document.getElementById("seatNo").value.trim();
+  const king = document.querySelector('input[name="King"]:checked');
+  const queen = document.querySelector('input[name="Queen"]:checked');
+  const msg = document.getElementById("message");
+
+  if (!name || !seat || !king || !queen) {
+    msg.textContent = "❌ Please fill all fields and choose both King & Queen!";
+    msg.style.color = "red";
+    return;
+  }
+
+  const voter_id = `${name}_${seat}`;
+
+  try {
+    const res = await fetch("/api/vote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        voter_id,
+        king_candidate_id: king.value,
+        queen_candidate_id: queen.value
+      })
+    });
+    const data = await res.json();
+
+    // ✅ Handle all responses correctly
+    if (data.message === "success") {
+      msg.textContent = "✅ မဲပေးထားတဲ့အတွက် ကျေးဇူးတင်ပါသည်!";
+      msg.style.color = "green";
+      document.getElementById("voterName").value = "";
+      document.getElementById("seatNo").value = "";
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    } else if (data.message === "already") {
+      msg.textContent = "❌ မဲပေးပြီးသားဖြစ်ပါတယ်!";
+      msg.style.color = "red";
+    } else {
+      msg.textContent = "❌ Server Error!";
+      msg.style.color = "red";
+    }
+
+    loadResults();
+  } catch (err) {
+    console.error("Fetch error:", err);
+    msg.textContent = "❌ Server connection error!";
+    msg.style.color = "red";
+  }
+});
+
+// Clear message on focus
+document.getElementById("voterName").addEventListener("focus", () => {
+  document.getElementById("message").textContent = "";
+});
+document.getElementById("seatNo").addEventListener("focus", () => {
+  document.getElementById("message").textContent = "";
+});
+
+loadCandidates();
+loadResults();
+setInterval(loadResults,5000);
+</script>
+</body>
+</html>
